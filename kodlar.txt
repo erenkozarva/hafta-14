@@ -1,0 +1,53 @@
+select *
+from alinan_sut
+where (sut_lt < (select sum(sut_lt) / count(sut_lt) from alinan_sut))
+
+
+
+
+
+
+
+select musteri_kodu,sum(sut_lt)
+from alinan_sut
+where musteri_kodu = 229
+group by musteri_kodu
+
+
+
+
+
+
+
+
+SELECT alinan_sut.musteri_kodu,alinan_sut.sut_tutar,verilen_urun.urun_tutar
+FROM alinan_sut
+INNER JOIN verilen_urun on alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+
+
+
+
+
+SELECT alinan_sut.musteri_kodu,sum(alinan_sut.sut_tutar),sum(verilen_urun.urun_tutar)
+FROM alinan_sut
+INNER JOIN verilen_urun on alinan_sut.musteri_kodu = verilen_urun.musteri_kodu
+group by alinan_sut.musteri_kodu
+order by alinan_sut.musteri_kodu DESC
+
+
+
+
+
+
+
+
+
+
+
+
+select avg(ortalama)
+from
+(select musteri_kodu,sum(sut_lt) AS ortalama
+from alinan_sut
+group by musteri_kodu)
+
